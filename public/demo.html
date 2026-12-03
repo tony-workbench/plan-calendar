@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan Calendar demo</title>
+<style>
+  :root {
+    --hour: 48px; --axis: 56px;
+    --bg: #f5f6f8; --surface: #fff; --line: #e3e6eb; --line-soft: #eef0f3;
+    --text: #1d232c; --muted: #5a6371; --accent: #1f7a4c; --accent-hover: #186340;
+    --new-bg: #e7f5ed; --new-line: #2f8f5b; --lock-bg: #eceef2; --lock-line: #cfd4db; --lock-text: #3b4350;
+    --radius: 8px; --focus: 0 0 0 3px rgba(31, 122, 76, .35);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; color: var(--text); background: var(--bg); display: flex; flex-direction: column; height: 100vh; height: 100dvh; }
+  header { padding: 10px 20px; background: var(--surface); border-bottom: 1px solid var(--line); display: flex; gap: 8px 16px; align-items: center; flex-wrap: wrap; }
+  .brand { font-weight: 650; font-size: 16px; letter-spacing: -.01em; }
+  #banner { flex: 1; min-width: 240px; color: var(--muted); font-size: 13px; }
+  #banner strong { color: var(--text); font-weight: 600; }
+  #model-badge { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--line-soft); color: var(--lock-text); white-space: nowrap; }
+  .weeknav { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 10px 20px; }
+  #week-label { font-size: 18px; font-weight: 650; letter-spacing: -.01em; margin: 0 6px; white-space: nowrap; }
+  .spacer { flex: 1; }
+  button { font: inherit; font-weight: 500; min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: var(--radius); cursor: pointer; transition: background-color .15s, border-color .15s; }
+  button:hover:not(:disabled) { background: var(--line-soft); border-color: #cfd4db; }
+  button:focus-visible, input:focus-visible { outline: none; box-shadow: var(--focus); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button.primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+  button.icon { width: 44px; padding: 0; display: inline-grid; place-items: center; }
+  .weeknav button.wide svg { display: none; }
+  button.link { border-color: transparent; background: transparent; color: var(--accent); padding: 0 8px; }
+  button.link:hover:not(:disabled) { background: var(--new-bg); border-color: transparent; }
+  button:disabled { opacity: .45; cursor: default; }
+  svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #scroll { flex: 1; overflow: auto; margin: 0 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  #calendar { display: grid; grid-template-columns: var(--axis) 1fr; min-width: 760px; }
+  .corner, .heads { position: sticky; top: 0; background: var(--surface); z-index: 5; border-bottom: 1px solid var(--line); }
+  .corner { font-size: 11px; color: var(--muted); display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 8px 8px 0; }
+  .heads { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .heads div { text-align: center; padding: 8px 0 6px; border-left: 1px solid var(--line-soft); }
+  .heads small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .heads b { font-size: 20px; font-weight: 600; }
+  #axis { position: relative; }
+  #axis span { position: absolute; right: 8px; font-size: 11px; color: var(--muted); transform: translateY(-50%); white-space: nowrap; }
+  #axis span:first-child { transform: none; }
+  #grid { position: relative; background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--hour) - 1px), var(--line-soft) calc(var(--hour) - 1px), var(--line-soft) var(--hour)); }
+  .daycol { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--line-soft); }
+  .blk { position: absolute; padding: 4px 6px; border-radius: 6px; overflow: hidden; font-size: 12px; line-height: 1.3; user-select: none; touch-action: none; display: flex; flex-direction: column; gap: 1px; }
+  .blk .tm { display: flex; align-items: center; gap: 5px; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; flex-shrink: 0; }
+  .blk .tm .short { display: none; }
+  .blk .ti { font-weight: 600; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+  .blk.compact { flex-direction: row; align-items: center; gap: 6px; padding-top: 0; padding-bottom: 0; }
+  .blk.compact .ti { display: block; white-space: nowrap; text-overflow: ellipsis; min-width: 0; }
+  .blk .tag { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; padding: 0 5px; border-radius: 4px; line-height: 15px; }
+  .blk .tag svg { width: 10px; height: 10px; stroke-width: 2.5; }
+  .blk.event { background: var(--lock-bg); color: var(--lock-text); border: 1px solid var(--lock-line); cursor: not-allowed; }
+  .blk.event .tag { background: #dde1e7; color: var(--lock-text); }
+  .blk.proposed { background: var(--new-bg); color: #13472d; border: 2px dashed var(--new-line); cursor: grab; }
+  .blk.proposed .tag { background: var(--accent); color: #fff; }
+  .blk.moved { border: 3px solid var(--accent); }
+  .blk.candidate { background: var(--surface); color: var(--text); border: 2px dashed #7b8696; cursor: pointer; }
+  .blk.candidate .tag { background: var(--line-soft); color: var(--lock-text); }
+  .blk.drag { opacity: .8; z-index: 20; cursor: grabbing; box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+  #ask { margin: 12px 20px 16px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+  #prompt { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #prompt:empty { display: none; }
+  #prompt .count { font-weight: 600; margin-right: 4px; }
+  #notes { color: var(--muted); margin-top: 6px; }
+  #notes:empty { display: none; }
+  #chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .chip { min-height: 36px; padding: 6px 12px; border-radius: 999px; background: var(--bg); border-color: var(--line); font-size: 13px; text-align: left; line-height: 1.35; }
+  form { display: flex; gap: 8px; }
+  #ask-input { flex: 1; min-width: 0; min-height: 44px; padding: 0 14px; border: 1px solid #c9ced6; border-radius: var(--radius); font: inherit; background: var(--surface); }
+  #ask-input::placeholder { color: #6b7380; }
+  #detail { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; margin-bottom: 10px; }
+  #detail dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 6px 0 10px; }
+  #detail dt { color: var(--muted); }
+  #detail dd { margin: 0; }
+  #detail p { margin: 0 0 10px; }
+  #detail button + button { margin-left: 8px; }
+  @media (max-width: 640px) {
+    .weeknav button.wide svg { display: block; }
+    header { padding: 8px 12px; }
+    #banner { font-size: 12px; min-width: 0; flex-basis: 100%; order: 3; }
+    .weeknav { padding: 8px 12px; gap: 6px; }
+    #week-label { font-size: 16px; margin: 0 2px; }
+    .weeknav button.wide { width: 44px; padding: 0; display: inline-grid; place-items: center; }
+    .weeknav button.wide .tx { display: none; }
+    #other-weeks { order: 10; flex-basis: 100%; justify-content: flex-start; text-align: left; }
+    .blk .tm .full { display: none; }
+    .blk .tm .short { display: inline; }
+    .blk .tag:has(svg) { padding: 0 3px; }
+    .blk .tag:has(svg) .tx { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    #prompt button { padding: 0 12px; }
+    #prompt .count { flex-basis: 100%; }
+    #scroll { margin: 0 12px; }
+    #calendar { min-width: 680px; }
+    :root { --axis: 48px; }
+    #ask { margin: 10px 12px 12px; padding: 10px; }
+    #chips { flex-wrap: nowrap; overflow-x: auto; margin: 8px -10px; padding: 0 10px 2px; scrollbar-width: none; }
+    .chip { flex: 0 0 auto; max-width: 260px; min-height: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">Plan Calendar</span>
+  <div id="banner"><strong>Nothing is written to Google Calendar.</strong> Offline preview with a fake calendar; nothing is bought or booked.</div>
+  <span id="model-badge">Model: …</span>
+</header>
+<div class="weeknav">
+  <button id="prev" class="icon" type="button" aria-label="Previous week" title="Previous week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button id="next" class="icon" type="button" aria-label="Next week" title="Next week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  <h1 id="week-label" style="margin:0"></h1>
+  <button id="other-weeks" class="link" type="button" hidden></button>
+  <span class="spacer"></span>
+  <button id="undo" class="wide" type="button" aria-label="Undo" title="Undo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span class="tx">Undo</span></button>
+  <button id="reset" class="wide" type="button" aria-label="Reset demo" title="Reset demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="tx">Reset demo</span></button>
+</div>
+<div id="scroll"><div id="calendar" role="region" aria-label="Preview Calendar"></div></div>
+<section id="ask" aria-label="Ask">
+  <div id="detail" hidden></div>
+  <div id="prompt" aria-live="polite"></div>
+  <div id="notes"></div>
+  <div id="chips">
+    <button class="chip" type="button" data-fill="Ugh, I have been sitting all day. Can you find me 45 minutes for a walk after 8 tonight?">Ugh, I have been sitting all day. Can you find me 45 minutes for a walk after 8 tonight?</button>
+    <button class="chip" type="button" data-fill="My landlord needs the signed lease back by the 20th and I have not even opened it. Can you help me get it done?">My landlord needs the signed lease back by the 20th and I have not even opened it. Can you help me get it done?</button>
+    <button class="chip" type="button" data-fill="I am bored this weekend. Any ideas for something fun? I like live music and good food.">I am bored this weekend. Any ideas for something fun? I like live music and good food.</button>
+    <button class="chip" type="button" data-scene="shopping">I can’t shop that early — push my grocery run to the afternoon</button>
+  </div>
+  <form id="ask-form">
+    <input id="ask-input" type="text" placeholder="Ask: for example, find time to work out for half an hour" autocomplete="off">
+    <button class="primary" type="submit">Ask</button>
+  </form>
+</section>
+<script src="/demo.js" type="module"></script>
+</body>
+</html>
