@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner: say what you need, it finds the time</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: #5d2e46; background: radial-gradient(ellipse 120% 70% at 42% 100%, rgb(212 165 165 / 55%) 0%, #f4ebe3 60%) fixed, #f4ebe3; font: 18px/1.5 "FreeSans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 40px 24px 56px; }
+  h1 { margin: 0; font-size: 44px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+  p { margin: 8px 0 24px; }
+  video { display: block; width: 100%; border: 1px solid #d4a5a5; border-radius: 24px; background: #e8d5c4; }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+  .try { padding: 12px 24px; border-radius: 9999px; color: #f4ebe3; background: #5d2e46; font-weight: 700; text-decoration: none; }
+  .try:hover { background: #4a2438; }
+  a { color: #5d2e46; }
+  small { display: block; margin-top: 16px; color: #7a4a5f; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Planner</h1>
+  <p>Say what you need in one sentence. Planner finds the time around your week, and nothing is added until you tap Add.</p>
+  <video src="demo.mp4" controls playsinline preload="metadata" poster="poster.png"></video>
+  <div class="go">
+    <a class="try" href="live/">Try it live</a>
+    <a href="https://github.com/tony-workbench/plan-calendar">The code and how to run it</a>
+  </div>
+  <small>The live demo runs in your browser on a sample week and opens with a narrated, guided tour; then the box is yours. Without a model key it reads the tour's sentences from recorded model replies and other sentences with simple rules; nothing you type leaves the page.</small>
+</main>
+</body>
+</html>

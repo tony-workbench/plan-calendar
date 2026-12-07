@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner</title>
+<link rel="stylesheet" href="/ask.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-text">
+    <h1>Planner</h1>
+  </div>
+  <p class="top-meta">Times in your time zone, <span id="tz-name">…</span>
+    <button id="reset" class="link" type="button">Start over</button></p>
+</header>
+
+<main class="desk">
+  <section class="week" aria-label="Your week">
+    <div id="week-head" class="week-head"></div>
+    <div class="week-body">
+      <div id="week-hours" class="week-hours" aria-hidden="true"></div>
+      <div id="week-grid" class="week-grid"></div>
+    </div>
+    <p id="week-more" class="week-more"></p>
+  </section>
+
+  <section id="ask" class="ask" aria-label="Ask">
+    <div class="ask-head">
+      <span>Ask</span>
+      <button id="ask-close" class="icon" type="button" aria-label="Close Ask">×</button>
+    </div>
+    <div id="thread" class="thread" aria-live="polite"></div>
+    <form id="ask-form" class="composer">
+      <input id="ask-input" type="text" autocomplete="off" maxlength="2000" placeholder="Ask for time…" aria-label="Ask">
+      <button class="send" type="submit" aria-label="Send">↑</button>
+    </form>
+  </section>
+</main>
+
+<button id="ask-open" class="launcher" type="button" aria-keyshortcuts="Meta+K Control+K" hidden>Ask <kbd>⌘K</kbd></button>
+<script src="/ask.js" type="module"></script>
+</body>
+</html>

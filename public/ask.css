@@ -1,0 +1,170 @@
+/* Theme: Desert Rose from the theme-factory skill (claude-code-templates, creative-design), applied as given.
+   Dusty Rose #d4a5a5, Clay #b87d6d, Sand #e8d5c4, Deep Burgundy #5d2e46; FreeSans throughout. Plan and checks: docs/DESIGN.md.
+   Sand is your week; rose and clay are what came from Ask; burgundy is text and what you added. */
+
+:root {
+  color-scheme: light dark;
+  --rose: #d4a5a5;
+  --clay: #b87d6d;
+  --sand: #e8d5c4;
+  --burgundy: #5d2e46;
+  --paper: light-dark(#f4ebe3, #2f1724);
+  --ink: light-dark(#5d2e46, #f4ebe3);
+  --stone: light-dark(#7a4a5f, #e0c2bd);
+  --line: light-dark(#e2cfc0, #4a2939);
+  --busy: light-dark(#e8d5c4, #4a2939);
+  --link: light-dark(#5d2e46, #e8d5c4);
+  --added: light-dark(#5d2e46, #d4a5a5);
+  --on-added: light-dark(#f4ebe3, #3a1d2c);
+  --proposed: light-dark(rgb(212 165 165 / 45%), rgb(212 165 165 / 22%));
+  --r-block: 6px;
+  --r-small: 4px;
+  --r-card: 14px;
+  --r-window: 24px;
+  --r-full: 9999px;
+  --hour: 40px;
+  --font: "FreeSans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+body { min-height: 100vh; color: var(--ink); background: var(--paper); font: 16px/24px var(--font); overflow-x: clip; }
+button { font: inherit; cursor: pointer; }
+a { color: var(--link); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+
+/* --- title row -------------------------------------------------------------- */
+.top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 24px; max-width: 1280px; margin: 0 auto; padding: 36px max(24px, 4vw) 20px; }
+.top h1 { margin: 0; font-size: 44px; font-weight: 700; line-height: 48px; letter-spacing: -0.025em; }
+.top-meta { margin: 0; color: var(--stone); font-size: 14px; line-height: 20px; }
+.link { margin-left: 16px; padding: 0; border: 0; color: var(--link); background: none; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+.desk { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 32px; align-items: start; max-width: 1280px; margin: 0 auto; padding: 0 max(24px, 4vw) 16px; }
+.desk.solo { grid-template-columns: minmax(0, 1fr); }
+
+/* --- the week: unboxed, hairlines, sand for your time --------------------------- */
+.week-head { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: 52px repeat(7, minmax(0, 1fr)); gap: 4px; padding: 4px 0 10px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.week-head > span:first-child { visibility: hidden; }
+.wk-day { display: flex; align-items: baseline; justify-content: center; gap: 6px; color: var(--stone); font-size: 14px; line-height: 20px; }
+.wk-day b { display: grid; place-items: center; min-width: 32px; height: 32px; padding: 0 4px; border-radius: var(--r-full); color: var(--ink); font-size: 20px; font-weight: 700; line-height: 28px; font-variant-numeric: tabular-nums; }
+.wk-day.today { color: var(--ink); font-weight: 600; }
+.wk-day.today b { color: var(--paper); background: var(--ink); }
+.week-body { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px; padding-top: 8px; }
+.week-hours { position: relative; height: calc(15 * var(--hour)); }
+.week-hours span { position: absolute; right: 8px; transform: translateY(-50%); color: var(--stone); font-size: 12px; line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.week-grid { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; height: calc(15 * var(--hour)); background: repeating-linear-gradient(to bottom, var(--line) 0 1px, transparent 1px var(--hour)); }
+.wk-col { position: relative; }
+.wk-now { position: absolute; left: 0; right: 0; height: 2px; margin-top: -1px; background: var(--ink); z-index: 4; pointer-events: none; }
+.wk-now::before { content: ""; position: absolute; left: -5px; top: -4px; width: 10px; height: 10px; border-radius: var(--r-full); background: var(--ink); }
+.wk-item { position: absolute; z-index: 2; left: 1px; right: 1px; display: flex; flex-direction: column; overflow: hidden; padding: 3px 7px; border-radius: var(--r-block); font-size: 12px; line-height: 16px; }
+.wk-item b { overflow: hidden; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.wk-item span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.wk-item.busy { color: var(--stone); background: var(--busy); }
+.wk-item.busy span { display: none; }
+.wk-item.added { color: var(--on-added); background: var(--added); }
+.wk-item.proposed { z-index: 3; color: var(--ink); background: linear-gradient(var(--proposed), var(--proposed)), var(--paper); outline: 2px dashed var(--clay); outline-offset: -2px; animation: arrive 300ms ease-out; }
+.wk-item.ghost { color: var(--stone); background: transparent; outline: 1px dotted var(--stone); outline-offset: -1px; text-decoration: line-through; }
+.wk-item.short { flex-direction: row; align-items: center; gap: 6px; padding-top: 0; padding-bottom: 0; }
+.wk-item.short span { display: none; }
+.wk-item.drag { cursor: grab; touch-action: none; }
+.wk-item.dragging { cursor: grabbing; opacity: 0.85; animation: none; }
+@keyframes arrive { from { opacity: 0; transform: translateY(6px); } }
+.week-more:empty { display: none; }
+.week-more { margin: 16px 0 0 56px; color: var(--link); font-weight: 600; }
+
+/* --- the Ask window: dark warm glass, as on a desktop ------------------------ */
+.ask {
+  position: sticky; top: 16px;
+  display: flex; flex-direction: column; gap: 12px;
+  height: calc(17 * var(--hour) + 110px); max-height: calc(100svh - 32px);
+  padding: 12px 16px 16px; border: 0.5px solid rgb(255 255 255 / 26%); border-radius: var(--r-window);
+  color: #fff;
+  background-color: rgb(93 46 70 / 92%);
+  background-image: radial-gradient(140% 88% at 68% 118%, rgb(212 165 165 / 62%) 0%, rgb(184 125 109 / 42%) 20%, rgb(93 46 70 / 30%) 50%, rgb(93 46 70 / 0%) 80%);
+  box-shadow: inset 1px 0.5px 2px rgb(255 255 255 / 50%);
+}
+.ask[hidden] { display: none; }
+.ask-head { display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; opacity: 0.85; }
+.icon { width: 28px; height: 28px; border: 0; border-radius: var(--r-full); color: #fff; background: transparent; font-size: 20px; line-height: 28px; }
+.icon:hover { background: rgb(255 255 255 / 10%); }
+.icon.small { width: 24px; height: 24px; font-size: 16px; line-height: 24px; }
+
+.thread { display: flex; flex: 1 1 auto; flex-direction: column; gap: 12px; overflow-y: auto; scrollbar-width: thin; }
+.msg { max-width: 88%; padding: 8px 12px; font-size: 15px; line-height: 22px; overflow-wrap: anywhere; }
+.msg.user { align-self: flex-end; border-radius: 16px 16px 4px 16px; color: #5d2e46; background: #d4a5a5; font-style: italic; font-weight: 400; }
+.msg.reply { align-self: flex-start; border-radius: 16px 16px 16px 4px; color: #5d2e46; background: #e8d5c4; }
+.plan.stale { opacity: 0.6; }
+.status.dismissed { margin: 0; font-size: 14px; opacity: 0.7; }
+.tag { padding: 0 6px; border-radius: var(--r-full); color: #5d2e46; background: var(--sand); font-size: 12px; line-height: 16px; white-space: nowrap; }
+.plan .lead { margin: 0 0 4px; font-size: 15px; line-height: 22px; font-weight: 700; }
+.msg.thinking { width: 56px; text-align: center; letter-spacing: 2px; }
+
+/* Examples look like messages you could send: tap one and it is sent as yours. */
+
+.composer { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px 0 16px; border: 0.5px solid rgb(255 255 255 / 40%); border-radius: var(--r-full); background: rgb(58 29 44 / 55%); }
+.composer input { flex: 1; padding: 10px 0; border: 0; color: #fff; background: transparent; font: 16px/22px var(--font); outline: none; caret-color: #fff; }
+.composer input::placeholder { color: rgb(255 255 255 / 50%); }
+.send { width: 36px; height: 36px; border: 0; border-radius: var(--r-full); color: #5d2e46; background: var(--rose); font-size: 18px; font-weight: 700; }
+.send:hover { background: var(--sand); }
+
+/* --- the plan card inside Ask ------------------------------------------------ */
+.plan { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 0.5px solid rgb(255 255 255 / 18%); border-radius: var(--r-card); background: rgb(255 255 255 / 7%); font-size: 14px; line-height: 20px; }
+.plan p, .plan ul { margin: 0; padding: 0; }
+.day { display: flex; flex-direction: column; gap: 4px; }
+.day-name { font-size: 12px; font-weight: 600; line-height: 16px; opacity: 0.85; }
+.rows { display: flex; flex-direction: column; gap: 4px; list-style: none; }
+.rows li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.when { flex: 0 0 auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.title { flex: 1 1 8em; opacity: 0.92; }
+.rows li.had { opacity: 0.62; font-size: 13px; }
+.rows li.had .when { font-weight: 400; }
+.rows li.new { margin-left: -10px; padding-left: 8px; border-left: 2px solid var(--rose); }
+.was { flex-basis: 100%; font-size: 12px; opacity: 0.7; }
+.pill { padding: 0 10px; border: 0.5px solid rgb(255 255 255 / 45%); border-radius: var(--r-full); color: #fff; background: transparent; font-size: 12px; line-height: 22px; white-space: nowrap; }
+.pill:hover:not(:disabled) { background: rgb(255 255 255 / 12%); }
+.pill:disabled { opacity: 0.5; cursor: default; }
+.note { font-size: 13px; line-height: 18px; opacity: 0.8; }
+.tag.bad { color: #fff; background: var(--burgundy); outline: 1px solid rgb(255 255 255 / 60%); }
+.summary { font-size: 12px; }
+.msg .pill { margin-left: 8px; }
+.status { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 4px; }
+.actions button { flex: 1 1 auto; min-height: 36px; padding: 6px 16px; border: 0.5px solid rgb(255 255 255 / 45%); border-radius: var(--r-full); color: #fff; background: transparent; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.actions button:hover:not(:disabled) { background: rgb(255 255 255 / 12%); }
+.actions .primary { border-color: var(--rose); color: #5d2e46; background: var(--rose); }
+.actions .primary:hover:not(:disabled) { border-color: var(--sand); background: var(--sand); }
+.actions .quiet { flex: 0 0 auto; border-color: transparent; opacity: 0.8; }
+
+.launcher { position: fixed; right: 24px; bottom: 24px; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 12px 20px; border: 0; border-radius: var(--r-full); color: var(--sand); background: var(--burgundy); font-size: 16px; font-weight: 700; }
+.launcher[hidden] { display: none; }
+.launcher:hover { background: #4a2438; }
+.launcher kbd { padding: 0 6px; border-radius: var(--r-small); background: rgb(255 255 255 / 24%); font: 12px/20px var(--font); }
+
+.plan .day { display: flex; flex-direction: column; gap: 2px; }
+/* On a laptop the whole Ask window, input included, fits on the first screen under the page heading. */
+@media (min-width: 901px) { .ask { max-height: calc(100svh - 160px); } }
+@media (max-width: 900px) {
+  :root { --hour: 30px; }
+  .desk { grid-template-columns: minmax(0, 1fr); }
+  .ask { position: static; height: auto; min-height: 420px; max-height: min(720px, calc(100svh - 32px)); }
+  .week-head { grid-template-columns: 40px repeat(7, minmax(0, 1fr)); }
+  .wk-day { flex-direction: column; align-items: center; gap: 0; font-size: 12px; line-height: 16px; }
+  .week-body { grid-template-columns: 40px minmax(0, 1fr); }
+  .week-hours span { right: 2px; font-size: 10px; }
+  .wk-item span { display: none; }
+}
+@media (max-width: 560px) {
+  .top { padding-top: 20px; }
+  .top h1 { font-size: 30px; line-height: 40px; }
+  .desk, .top { padding-left: 16px; padding-right: 16px; }
+  .wk-day b { width: 26px; height: 26px; font-size: 15px; }
+  .wk-item { padding: 1px 3px; font-size: 10px; line-height: 12px; }
+  .wk-item b { font-weight: 500; }
+  .wk-item.busy b { display: none; }
+  .week-more { margin-left: 0; }
+  .ask { order: -1; }
+}
+@media (pointer: coarse) { .launcher kbd { display: none; } .actions button, .send { min-height: 44px; } .send { width: 44px; } .pill { line-height: 30px; } }
+@media (prefers-reduced-motion: reduce) { .wk-item.proposed { animation: none; } }

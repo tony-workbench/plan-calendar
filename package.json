@@ -1,0 +1,13 @@
+{
+  "name": "plan-calendar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A planner you open from Ask: one sentence in, a small plan card out, nothing added until you tap Add.",
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node server.mjs",
+    "record-replies": "node src/record-replies.mjs",
+    "test": "node --test"
+  }
+}

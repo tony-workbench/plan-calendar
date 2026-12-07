@@ -1,0 +1,8 @@
+/* The guided tour of the live demo, in the page's Desert Rose colours (see docs/DESIGN.md). */
+.tour-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 16px; padding: 8px 16px; color: #f4ebe3; background: #5d2e46; font-size: 14px; line-height: 20px; }
+.tour-banner a, .tour-banner .link { margin: 0; padding: 0; border: 0; color: #fff; background: none; font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.tour { margin: 0; font-size: 14px; line-height: 20px; opacity: 0.85; }
+html[data-tour] #ask-input[readonly] { font-style: italic; cursor: default; }
+.tour-mark { outline: 3px solid #e8d5c4; outline-offset: 3px; animation: tour-pulse 1.4s ease-in-out infinite; }
+@keyframes tour-pulse { 50% { outline-color: rgb(232 213 196 / 25%); } }
+@media (prefers-reduced-motion: reduce) { .tour-mark { animation: none; } }
