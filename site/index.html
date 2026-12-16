@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Planner: say what you need, it finds the time</title>
+<meta name="description" content="Say what you need in one sentence. Planner finds the time around your week, and nothing is added until you tap Add.">
+<link rel="canonical" href="https://tony-workbench.github.io/plan-calendar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Planner: say what you need, it finds the time">
+<meta property="og:description" content="Say what you need in one sentence. Planner finds the time around your week, and nothing is added until you tap Add.">
+<meta property="og:url" content="https://tony-workbench.github.io/plan-calendar/">
+<meta property="og:image" content="https://tony-workbench.github.io/plan-calendar/poster.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4ebe3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235d2e46'/%3E%3Crect x='8' y='13' width='16' height='6' rx='3' fill='%23d4a5a5'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; color: #5d2e46; background: radial-gradient(ellipse 120% 70% at 42% 100%, rgb(212 165 165 / 55%) 0%, #f4ebe3 60%) fixed, #f4ebe3; font: 18px/1.5 "FreeSans", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 40px 24px 56px; }
+  h1 { margin: 0; font-size: 44px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; }
+  p { margin: 8px 0 24px; }
+  video { display: block; width: 100%; aspect-ratio: 16 / 11; object-fit: cover; border: 1px solid #d4a5a5; border-radius: 24px; background: #e8d5c4; }
+  .go { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 24px; }
+  .try { padding: 12px 24px; border-radius: 9999px; color: #f4ebe3; background: #5d2e46; font-weight: 700; text-decoration: none; }
+  .try:hover { background: #4a2438; }
+  a { color: #5d2e46; }
+  .go a { display: inline-flex; align-items: center; min-height: 44px; }
+  @media (forced-colors: active) { .try { border: 1px solid; } }
+  small { display: block; margin-top: 16px; color: #7a4a5f; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Planner</h1>
+  <p>Say what you need in one sentence. Planner finds the time around your week, and nothing is added until you tap Add.</p>
+  <video aria-label="Planner in use: two sentences, each planned on the week and added with one tap" src="demo.mp4" controls playsinline preload="metadata" poster="poster.png"></video>
+  <div class="go">
+    <a class="try" href="live/">Try it live</a>
+    <a href="https://github.com/tony-workbench/plan-calendar">The code and how to run it</a>
+  </div>
+  <small>Runs in your browser on a sample week. Nothing you type leaves the page.</small>
+</main>
+</body>
+</html>
